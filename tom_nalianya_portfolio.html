@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tom Nalianya — DevSecOps Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --border: #21262d;
+    --accent: #58a6ff;
+    --accent2: #3fb950;
+    --accent3: #d29922;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --tag-bg: #1f2937;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(88,166,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(88,166,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  /* NAV */
+  nav { border-bottom: 1px solid var(--border); padding: 20px 0; position: sticky; top: 0; background: rgba(13,17,23,0.92); backdrop-filter: blur(12px); z-index: 100; }
+  nav .container { display: flex; justify-content: space-between; align-items: center; }
+  .nav-logo { font-family: 'Fraunces', serif; font-size: 18px; font-weight: 600; color: var(--text); letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--border); }
+  .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; color: var(--accent2); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 24px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent2); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(.8)} }
+  .hero h1 { font-family: 'Fraunces', serif; font-size: clamp(36px,6vw,60px); font-weight: 300; line-height: 1.1; letter-spacing: -1px; margin-bottom: 8px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero-sub { font-size: 13px; color: var(--muted); max-width: 540px; margin: 20px 0 32px; line-height: 1.8; }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 6px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 500; letter-spacing: 0.04em; cursor: pointer; text-decoration: none; transition: all 0.2s; border: 1px solid transparent; }
+  .btn-primary { background: var(--accent); color: #0d1117; border-color: var(--accent); }
+  .btn-primary:hover { background: #79beff; border-color: #79beff; }
+  .btn-secondary { background: transparent; color: var(--text); border-color: var(--border); }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* STATS */
+  .stats-bar { display: grid; grid-template-columns: repeat(4,1fr); border-bottom: 1px solid var(--border); }
+  .stat { padding: 28px 24px; border-right: 1px solid var(--border); }
+  .stat:last-child { border-right: none; }
+  .stat-num { font-family: 'Fraunces', serif; font-size: 28px; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 4px; }
+  .stat-num span { color: var(--accent); }
+  .stat-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* SECTIONS */
+  section { padding: 64px 0; border-bottom: 1px solid var(--border); }
+  .section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; }
+  .section-tag { font-size: 11px; color: var(--accent); letter-spacing: 0.12em; text-transform: uppercase; background: rgba(88,166,255,0.08); border: 1px solid rgba(88,166,255,0.2); padding: 4px 10px; border-radius: 4px; white-space: nowrap; }
+  .section-line { flex: 1; height: 1px; background: var(--border); }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 16px; }
+  .skill-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; transition: border-color 0.2s, transform 0.2s; }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .skill-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .skill-icon { font-size: 18px; }
+  .skill-name { font-size: 13px; font-weight: 600; color: var(--text); }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 10px; color: var(--muted); background: var(--tag-bg); padding: 3px 8px; border-radius: 3px; letter-spacing: 0.04em; }
+
+  /* PROJECTS */
+  .projects-list { display: flex; flex-direction: column; gap: 16px; }
+  .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 24px; display: grid; grid-template-columns: 1fr auto; gap: 16px; align-items: start; transition: border-color 0.2s; }
+  .project-card:hover { border-color: var(--accent); }
+  .project-title { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 6px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .badge { font-size: 10px; padding: 2px 7px; border-radius: 20px; font-weight: 500; letter-spacing: 0.04em; }
+  .badge-green  { background: rgba(63,185,80,0.15);  color: var(--accent2); }
+  .badge-blue   { background: rgba(88,166,255,0.15); color: var(--accent); }
+  .badge-yellow { background: rgba(210,153,34,0.15); color: var(--accent3); }
+  .badge-red    { background: rgba(248,81,73,0.15);  color: #f85149; }
+  .badge-purple { background: rgba(188,140,255,0.15); color: #bc8cff; }
+  .project-desc { font-size: 12px; color: var(--muted); line-height: 1.7; margin-bottom: 14px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+  .project-link { color: var(--accent); font-size: 11px; text-decoration: none; display: flex; align-items: center; gap: 4px; white-space: nowrap; margin-top: 4px; }
+  .project-link:hover { text-decoration: underline; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 24px; }
+  .timeline::before { content: ''; position: absolute; left: 0; top: 8px; bottom: 0; width: 1px; background: var(--border); }
+  .timeline-item { position: relative; padding-bottom: 40px; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before { content: ''; position: absolute; left: -28px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg); }
+  .tl-role { font-size: 14px; font-weight: 600; color: var(--text); }
+  .tl-type { display: inline-block; font-size: 10px; color: var(--muted); background: var(--tag-bg); padding: 2px 8px; border-radius: 3px; margin-left: 8px; vertical-align: middle; letter-spacing: 0.04em; }
+  .tl-company { color: var(--accent); font-size: 13px; margin: 4px 0 2px; }
+  .tl-date { font-size: 11px; color: var(--muted); margin-bottom: 10px; letter-spacing: 0.04em; }
+  .tl-points { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .tl-points li { font-size: 12px; color: var(--muted); padding-left: 14px; position: relative; }
+  .tl-points li::before { content: '›'; position: absolute; left: 0; color: var(--accent2); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(200px,1fr)); gap: 12px; }
+  .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; display: flex; align-items: center; gap: 12px; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
+  .contact-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .contact-icon { font-size: 20px; }
+  .contact-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 2px; }
+  .contact-value { font-size: 13px; color: var(--text); }
+
+  /* FOOTER */
+  footer { padding: 32px 0; text-align: center; }
+  footer p { font-size: 11px; color: var(--muted); letter-spacing: 0.04em; }
+  footer span { color: var(--accent2); }
+
+  /* FADE IN */
+  .fade-in { opacity: 0; transform: translateY(20px); animation: fadeIn 0.6s ease forwards; }
+  @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+  .fade-in:nth-child(1)  { animation-delay: 0.05s; }
+  .fade-in:nth-child(2)  { animation-delay: 0.10s; }
+  .fade-in:nth-child(3)  { animation-delay: 0.15s; }
+  .fade-in:nth-child(4)  { animation-delay: 0.20s; }
+  .fade-in:nth-child(5)  { animation-delay: 0.25s; }
+  .fade-in:nth-child(6)  { animation-delay: 0.30s; }
+  .fade-in:nth-child(7)  { animation-delay: 0.35s; }
+  .fade-in:nth-child(8)  { animation-delay: 0.40s; }
+  .fade-in:nth-child(9)  { animation-delay: 0.45s; }
+  .fade-in:nth-child(10) { animation-delay: 0.50s; }
+  .fade-in:nth-child(11) { animation-delay: 0.55s; }
+
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: repeat(2,1fr); }
+    .nav-links { gap: 16px; }
+    .project-card { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="nav-logo">tom<span>.</span>nalianya</div>
+    <ul class="nav-links">
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-eyebrow"><span class="dot"></span> Open to contributions &amp; collaboration</div>
+    <h1>Tom Nalianya<br><em>DevSecOps</em> Engineer</h1>
+    <p class="hero-sub">Building secure, scalable infrastructure at the intersection of cloud, containers, and security. Based in Nairobi — working across AWS, Kubernetes, API platforms, SIEM, and automated pipelines.</p>
+    <div class="hero-cta">
+      <a href="https://github.com/tomwakhungu" class="btn btn-primary" target="_blank">⌥ github.com/tomwakhungu</a>
+      <a href="https://www.linkedin.com/in/tom-nalianya-4b0109232/" class="btn btn-secondary" target="_blank">LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">2<span>+</span></div><div class="stat-label">Years Experience</div></div>
+  <div class="stat"><div class="stat-num">AWS<span>·</span>K8s</div><div class="stat-label">Core Platforms</div></div>
+  <div class="stat"><div class="stat-num">5<span>+</span></div><div class="stat-label">Live Projects</div></div>
+  <div class="stat"><div class="stat-num">Dev<span>+</span>Sec</div><div class="stat-label">Full Spectrum</div></div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header"><span class="section-tag">01 / Skills</span><div class="section-line"></div></div>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">☁️</span><span class="skill-name">Cloud Infrastructure</span></div>
+        <div class="skill-tags"><span class="tag">AWS S3</span><span class="tag">KMS</span><span class="tag">IAM</span><span class="tag">Cross-region Replication</span><span class="tag">EC2</span><span class="tag">VPC</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">⚙️</span><span class="skill-name">Container Orchestration</span></div>
+        <div class="skill-tags"><span class="tag">Kubernetes (EKS)</span><span class="tag">Docker</span><span class="tag">Helm</span><span class="tag">kubectl</span><span class="tag">Namespaces</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🏗️</span><span class="skill-name">Infrastructure as Code</span></div>
+        <div class="skill-tags"><span class="tag">Terraform</span><span class="tag">HCL</span><span class="tag">State Management</span><span class="tag">Modules</span><span class="tag">Remote Backends</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🔒</span><span class="skill-name">Security &amp; Assessment</span></div>
+        <div class="skill-tags"><span class="tag">Vulnerability Scanning</span><span class="tag">TLS Audit</span><span class="tag">OWASP</span><span class="tag">Security Headers</span><span class="tag">Pen Testing</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🛡️</span><span class="skill-name">SIEM &amp; Threat Monitoring</span></div>
+        <div class="skill-tags"><span class="tag">SIEM Tools</span><span class="tag">Log Analysis</span><span class="tag">Threat Intelligence</span><span class="tag">Event Monitoring</span><span class="tag">Escalation</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🔌</span><span class="skill-name">API Management</span></div>
+        <div class="skill-tags"><span class="tag">WSO2 APIM 4.6</span><span class="tag">OAuth2</span><span class="tag">OpenID Connect</span><span class="tag">Scopes</span><span class="tag">REST</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">📊</span><span class="skill-name">Monitoring &amp; Observability</span></div>
+        <div class="skill-tags"><span class="tag">Grafana</span><span class="tag">Prometheus</span><span class="tag">Alertmanager</span><span class="tag">PromQL</span><span class="tag">K8s Metrics</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🚀</span><span class="skill-name">CI/CD &amp; Automation</span></div>
+        <div class="skill-tags"><span class="tag">GitHub Actions</span><span class="tag">Self-hosted Runners</span><span class="tag">YAML Pipelines</span><span class="tag">Secrets Management</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🐧</span><span class="skill-name">Linux &amp; Shell Scripting</span></div>
+        <div class="skill-tags"><span class="tag">Ubuntu / Debian</span><span class="tag">Bash</span><span class="tag">Cron</span><span class="tag">Systemd</span><span class="tag">Log Analysis</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🐍</span><span class="skill-name">Python Scripting</span></div>
+        <div class="skill-tags"><span class="tag">Automation</span><span class="tag">boto3 (AWS SDK)</span><span class="tag">REST Clients</span><span class="tag">File Processing</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🌿</span><span class="skill-name">Git &amp; Version Control</span></div>
+        <div class="skill-tags"><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Branching Strategies</span><span class="tag">PR Reviews</span><span class="tag">GitOps</span></div>
+      </div>
+
+      <div class="skill-card fade-in">
+        <div class="skill-card-header"><span class="skill-icon">🚨</span><span class="skill-name">Incident Response</span></div>
+        <div class="skill-tags"><span class="tag">Root Cause Analysis</span><span class="tag">Forensic Analysis</span><span class="tag">Runbooks</span><span class="tag">Post-mortems</span><span class="tag">ISO 27001</span><span class="tag">NIST</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header"><span class="section-tag">02 / Projects</span><div class="section-line"></div></div>
+    <div class="projects-list">
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">API Gateway — Per-Client OAuth2 Scope Enforcement <span class="badge badge-green">Featured</span></div>
+          <div class="project-desc">Designed and deployed fine-grained OAuth2 access control for a multi-tenant API platform running on Kubernetes. Each client application received isolated scopes, service provider configurations, and Dev Portal subscriptions. Diagnosed and resolved a scope inheritance bug specific to the client credentials grant type.</div>
+          <div class="project-stack"><span class="tag">WSO2 APIM</span><span class="tag">OAuth2</span><span class="tag">Kubernetes</span><span class="tag">Local Scopes</span><span class="tag">REST APIs</span><span class="tag">JWT</span></div>
+        </div>
+        <a href="https://github.com/tomwakhungu/wso2-apis" class="project-link" target="_blank">View →</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">Cross-Region S3 Replication with Encryption at Rest <span class="badge badge-blue">Infrastructure</span></div>
+          <div class="project-desc">Architected a disaster-recovery-grade S3 replication pipeline between two AWS regions using customer-managed KMS keys, scoped IAM replication roles, and S3 Batch Operations to backfill existing objects. Includes full Terraform configuration and an operational runbook.</div>
+          <div class="project-stack"><span class="tag">AWS S3</span><span class="tag">KMS</span><span class="tag">IAM</span><span class="tag">S3 Batch Ops</span><span class="tag">Terraform</span><span class="tag">Multi-region</span></div>
+        </div>
+        <a href="https://github.com/tomwakhungu" class="project-link" target="_blank">View →</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">Kubernetes Observability Stack — Multi-Namespace Dashboards <span class="badge badge-blue">Observability</span></div>
+          <div class="project-desc">Built a full observability layer for a Kubernetes cluster using Prometheus and Grafana. Produced JSON dashboard definitions covering workload health, resource utilisation, and namespace-level metrics — deployable via GitOps with no manual UI configuration required.</div>
+          <div class="project-stack"><span class="tag">Grafana</span><span class="tag">Prometheus</span><span class="tag">Kubernetes</span><span class="tag">JSON Dashboards</span><span class="tag">PromQL</span><span class="tag">Alertmanager</span></div>
+        </div>
+        <a href="https://github.com/tomwakhungu" class="project-link" target="_blank">View →</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">Health Information Exchange — Subdomain Security Assessment <span class="badge badge-yellow">Security</span></div>
+          <div class="project-desc">Conducted a structured external security assessment across a national health information exchange's public-facing subdomains. Findings documented per-subdomain covering deprecated TLS, missing HTTP security headers, exposed framework fingerprints, and authentication gaps — delivered as a prioritised remediation report.</div>
+          <div class="project-stack"><span class="tag">Security Assessment</span><span class="tag">TLS Audit</span><span class="tag">OWASP</span><span class="tag">nmap</span><span class="tag">Nikto</span><span class="tag">Manual Testing</span></div>
+        </div>
+        <a href="https://github.com/tomwakhungu" class="project-link" target="_blank">View →</a>
+      </div>
+
+      <div class="project-card">
+        <div>
+          <div class="project-title">Self-Hosted GitHub Actions Runner on Kubernetes <span class="badge badge-red">CI/CD</span></div>
+          <div class="project-desc">Deployed and configured a self-hosted GitHub Actions runner inside a Kubernetes pod, enabling private infrastructure workflows without exposing secrets to GitHub-hosted runners. Includes pod spec, RBAC configuration, and runner registration automation via Bash.</div>
+          <div class="project-stack"><span class="tag">GitHub Actions</span><span class="tag">Kubernetes</span><span class="tag">RBAC</span><span class="tag">Docker</span><span class="tag">Bash</span><span class="tag">Secrets</span></div>
+        </div>
+        <a href="https://github.com/tomwakhungu" class="project-link" target="_blank">View →</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header"><span class="section-tag">03 / Experience</span><div class="section-line"></div></div>
+    <div class="timeline">
+
+      <!-- Role 1: DevSecOps Analyst -->
+      <div class="timeline-item">
+        <div class="tl-role">DevSecOps Analyst <span class="tl-type">Contract</span></div>
+        <div class="tl-company">Konvergenz Network Solutions</div>
+        <div class="tl-date">Oct 2025 — Present · Nairobi, Kenya · Hybrid</div>
+        <ul class="tl-points">
+          <li>Building and maintaining CI/CD pipelines for scalable and reliable deployments</li>
+          <li>Managing cloud and containerised environments using Docker and Kubernetes</li>
+          <li>Implementing Infrastructure as Code and monitoring solutions</li>
+          <li>Integrating security best practices into DevOps workflows</li>
+          <li>Collaborating with cross-functional teams to improve system reliability and delivery speed</li>
+        </ul>
+      </div>
+
+      <!-- Role 2: Intern -->
+      <div class="timeline-item">
+        <div class="tl-role">Security Operations Intern <span class="tl-type">Internship</span></div>
+        <div class="tl-company">Konvergenz Network Solutions</div>
+        <div class="tl-date">Feb 2025 — Jan 2026 · Nairobi, Kenya · On-site</div>
+        <ul class="tl-points">
+          <li>Monitored security events using SIEM tools and analysed potential cyber threats</li>
+          <li>Supported incident handling, forensic analysis, and security incident documentation</li>
+          <li>Configured and troubleshot network devices including routers and switches</li>
+          <li>Assessed system vulnerabilities and recommended security improvements</li>
+          <li>Provided IT support for hardware, software, and network issues across the organisation</li>
+        </ul>
+      </div>
+
+      <!-- Role 3: Security Analyst Apprentice -->
+      <div class="timeline-item">
+        <div class="tl-role">Security Analyst <span class="tl-type">Apprenticeship</span></div>
+        <div class="tl-company">Konvergenz Network Solutions</div>
+        <div class="tl-date">May 2024 — Nov 2024 · Nairobi, Kenya · Hybrid</div>
+        <ul class="tl-points">
+          <li>Monitored network and system activities to identify and respond to security anomalies</li>
+          <li>Investigated security incidents by analysing logs, identifying root causes, and recommending fixes</li>
+          <li>Conducted vulnerability scans and proposed solutions to enhance security postures</li>
+          <li>Contributed to drafting cybersecurity policies aligned with regulatory requirements</li>
+          <li>Researched emerging threats and provided actionable intelligence to the team</li>
+          <li>Assisted in compliance audits and maintained documentation for industry standards</li>
+        </ul>
+      </div>
+
+      <!-- Role 4: Trainee -->
+      <div class="timeline-item">
+        <div class="tl-role">Security Analyst Mentorship <span class="tl-type">Trainee</span></div>
+        <div class="tl-company">Konvergenz Network Solutions</div>
+        <div class="tl-date">May 2024 — Aug 2024 · Remote</div>
+        <ul class="tl-points">
+          <li>Studied cybersecurity fundamentals including threat landscapes, attack vectors, and risk management</li>
+          <li>Explored SIEM tools, log analysis, and security event monitoring techniques</li>
+          <li>Learned firewall configurations, intrusion detection, and prevention strategies</li>
+          <li>Gained knowledge of ISO 27001, NIST, GDPR, and ethical hacking principles</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-header"><span class="section-tag">04 / Contact</span><div class="section-line"></div></div>
+    <p style="color:var(--muted);font-size:13px;margin-bottom:28px;max-width:500px;">Open to open-source collaboration, infrastructure projects, and DevSecOps conversations. Let's build something together.</p>
+    <div class="contact-grid">
+      <a href="https://github.com/tomwakhungu" class="contact-card" target="_blank">
+        <span class="contact-icon">🐙</span>
+        <div><div class="contact-label">GitHub</div><div class="contact-value">tomwakhungu</div></div>
+      </a>
+      <!-- UPDATE: replace with your real email -->
+      <a href="mailto:tom@example.com" class="contact-card">
+        <span class="contact-icon">✉️</span>
+        <div><div class="contact-label">Email</div><div class="contact-value">tom@example.com</div></div>
+      </a>
+      <a href="https://www.linkedin.com/in/tom-nalianya-4b0109232/" class="contact-card" target="_blank">
+        <span class="contact-icon">💼</span>
+        <div><div class="contact-label">LinkedIn</div><div class="contact-value">tom-nalianya</div></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>Built with intent. Deployed with care. <span>// Tom Nalianya 2026</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
